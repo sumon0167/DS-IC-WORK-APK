@@ -37,6 +37,24 @@ jobs:
             "platforms;android-34" \
             "build-tools;34.0.0"
 
+      - name: Generate App Icons from AppIcon.png
+        run: |
+          if [ -f AppIcon.png ]; then
+            sudo apt-get update -y && sudo apt-get install -y imagemagick
+            generate_icon() {
+              DIR="app/src/main/res/$1"
+              SIZE="$2"
+              mkdir -p "$DIR"
+              convert AppIcon.png -resize "${SIZE}x${SIZE}!" "$DIR/ic_launcher.png"
+              convert AppIcon.png -resize "${SIZE}x${SIZE}!" "$DIR/ic_launcher_round.png"
+            }
+            generate_icon "mipmap-mdpi" 48
+            generate_icon "mipmap-hdpi" 72
+            generate_icon "mipmap-xhdpi" 96
+            generate_icon "mipmap-xxhdpi" 144
+            generate_icon "mipmap-xxxhdpi" 192
+          fi
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
