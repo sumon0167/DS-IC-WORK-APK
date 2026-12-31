@@ -1,10 +1,10 @@
-package com.dsicwork;
+package com.sumon.dsicwork;
+
 import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
@@ -28,9 +28,6 @@ import java.util.Date;
 import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
-
-    private static final String START_URL = "https://sumon0167.github.io/DS-IC-WORK/";
-
     private WebView webView;
     private PermissionRequest pendingPermissionRequest;
     private ValueCallback<Uri[]> filePathCallback;
@@ -69,12 +66,15 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         webView = new WebView(this);
         setContentView(webView);
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
+        settings.setLoadWithOverviewMode(true);
+        settings.setUseWideViewPort(true);
         settings.setMediaPlaybackRequiresUserGesture(false);
         settings.setAllowFileAccess(true);
         settings.setAllowContentAccess(true);
@@ -124,6 +124,7 @@ public class MainActivity extends AppCompatActivity {
                                 photoFile
                         );
                         takePictureIntent.putExtra(MediaStore.EXTRA_OUTPUT, cameraPhotoUri);
+                        takePictureIntent.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
                     }
                 }
 
@@ -144,7 +145,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        webView.loadUrl(START_URL);
+        webView.loadUrl("https://sumon0167.github.io/DS-IC-WORK/");
     }
 
     private File createImageFile() {
